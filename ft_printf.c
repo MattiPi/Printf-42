@@ -1,0 +1,66 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 22:27:53 by mpirozzi          #+#    #+#             */
+/*   Updated: 2026/12/02 00:22:01 by mpirozzi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ft_printf.h"
+
+int	check_type(const char type, va_list args)
+{
+	if (type == 'c')
+		return (ft_putchar(va_arg(args, int)));
+	else if (type == 's')
+		return (ft_putstr(va_arg(args, char *)));
+	else if (type == 'p')
+		return (3);
+	else if (type == 'd' || type == 'i')
+		return (4);
+	else if (type == 'u')
+		return (6);
+	else if (type == 'x')
+		return (7);
+	else if (type == 'X')
+		return (8);
+	else if (type == '%')
+		return (ft_putchar('%'));
+	return (-1);
+}
+
+int	ft_printf(const char *str, ...)
+{
+	va_list	args;
+	int		len;
+	int		check;
+	int		i;
+
+	va_start(args, str);
+	i = 0;
+	len = 0;
+	while (str[i])
+	{
+		if (str[i] == '%')
+		{
+			i++;
+			check = check_type(str[i], args);
+			if	(check == -1)
+				return (-1);
+			len += check;
+		}
+		else
+		{
+			if(write(1, &str[i], 1) == -1)
+				return (-1);
+			len++;
+		}
+		i++;
+	}
+	va_end(args);
+	return (len);
+}
