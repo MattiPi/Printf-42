@@ -6,7 +6,7 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 22:25:38 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/04 11:08:08 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:23:40 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ int	ft_putchar(char c);
 int	ft_putstr(char *str);
 int	ft_putnbr(int nb);
 int	ft_putunbr(unsigned int nb);
-int	ft_putnbr_hexa(const char type, unsigned int nb);
+int	ft_putnbr_hexa(const char type, unsigned long nb);
+int	ft_putptr(void *ptr);
 
 #endif
