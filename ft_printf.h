@@ -6,7 +6,7 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 22:25:38 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/02 00:11:11 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:56:04 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,6 @@
 int	ft_printf(const char *str, ...);
 int	ft_putchar(char c);
 int	ft_putstr(char *str);
-int	ft_putnbr(long nb);
+int	ft_putnbr(int nb);
 
 #endif

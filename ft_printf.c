@@ -6,7 +6,7 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 22:27:53 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/02 00:22:01 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:56:02 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ int	check_type(const char type, va_list args)
 	else if (type == 'p')
 		return (3);
 	else if (type == 'd' || type == 'i')
-		return (4);
+		return (ft_putnbr(va_arg(args, int)));
 	else if (type == 'u')
-		return (6);
+		return (ft_putnbr(va_arg(args, unsigned int)));
 	else if (type == 'x')
 		return (7);
 	else if (type == 'X')
