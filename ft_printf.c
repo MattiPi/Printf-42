@@ -6,7 +6,7 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 22:27:53 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/04 10:58:43 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:07:23 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,10 +24,8 @@ int	check_type(const char type, va_list args)
 		return (ft_putnbr(va_arg(args, int)));
 	else if (type == 'u')
 		return (ft_putunbr(va_arg(args, unsigned int)));
-	else if (type == 'x')
-		return (7);
-	else if (type == 'X')
-		return (8);
+	else if (type == 'x' || type == 'X')
+		return (ft_putnbr_hexa(type, va_arg(args, unsigned int)));
 	else if (type == '%')
 		return (ft_putchar('%'));
 	return (-1);

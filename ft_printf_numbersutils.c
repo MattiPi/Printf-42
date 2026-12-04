@@ -6,7 +6,7 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 00:05:05 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/04 10:58:37 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:06:51 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,32 @@ int	ft_putunbr(unsigned int nb)
 		len += sub_len;
 	}
 	c = (nb % 10) + '0';
+	if (write(1, &c, 1) == -1)
+		return (-1);
+	len++;
+	return (len);
+}
+
+int	ft_putnbr_hexa(const char type, unsigned int nb)
+{
+	int		len;
+	int		sub_len;
+	char	*base;
+	char	c;
+
+	if (type == 'x')
+		base = "0123456789abcdef";
+	else
+		base = "0123456789ABCDEF";
+	len = 0;
+	if (nb >= 16)
+	{
+		sub_len = ft_putnbr_hexa(type, nb / 16);
+		if (sub_len == -1)
+			return (-1);
+		len += sub_len;
+	}
+	c = base[(nb % 16)];
 	if (write(1, &c, 1) == -1)
 		return (-1);
 	len++;

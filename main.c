@@ -6,7 +6,7 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 23:48:08 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/04 11:00:41 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:12:01 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 int	main(void)
 {
-	ft_printf("%u\n", 1920);
-	printf("%u\n", 1920);
+	ft_printf("%x\n", 42);
+	printf("%x\n", 42);
 	return (0);
 }
