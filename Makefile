@@ -6,15 +6,15 @@
 #    By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/01 22:04:41 by mpirozzi          #+#    #+#              #
-#    Updated: 2026/12/04 10:56:00 by mpirozzi         ###   ########.fr        #
+#    Updated: 2026/12/04 11:33:39 by mpirozzi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = libftprintf.a
 
 SRCS =	ft_printf.c \
-		ft_printf_numbersutils.c \
-		ft_printf_charutils.c
+		utils/ft_printf_numbersutils.c \
+		utils/ft_printf_charutils.c
 
 OBJS = $(SRCS:.c=.o)
 
