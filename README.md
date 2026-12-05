@@ -4,7 +4,8 @@
 
 ## Description
 
-`ft_printf` is a custom implementation of the C standard library function `printf`. The project reproduces formatted output for the mandatory conversions while learning how to use variadic functions and their arguments.
+`ft_printf` is a custom implementation of the C standard library function `printf`. The project reproduces the behavior of `printf`
+with conversions for characters, strings, pointers, and integers in both decimal and hexadecimal formats.
 
 The library is compiled as `libftprintf.a` and supports:
 
@@ -67,7 +68,7 @@ cc main.c -L. -lftprintf
 
 The function `ft_printf` scans the format string one character at a time. Characters outside a `%` format specifier are written immediately. When `%` is encountered, the following character is passed to `check_type`, which selects the appropriate output helper and retrieves the argument with `va_arg`.
 
-The implementation uses `va_list` to store the variadic argument state. `va_start` initializes it and `va_end` releases it after processing. No linked list or heap-allocated data structure is required for this mandatory implementation.
+The implementation uses `va_list` to store the variadic argument state. `va_start` initializes it and `va_end` releases it after processing.
 
 Printing numbers and hexadecimal values uses recursion to divide a value until only a single digit remains, then writes each digit while unwinding the call stack. Strings and characters are written directly through `write`, and pointers add the `0x` prefix before using the hexadecimal helper.
 
@@ -77,6 +78,5 @@ Each helper returns the number of characters written. `ft_printf` adds these val
 
 - [man 3 printf](https://man7.org/linux/man-pages/man3/printf.3.html) - format string and conversion behavior
 - [man 3 stdarg](https://man7.org/linux/man-pages/man3/stdarg.3.html) - `va_start`, `va_arg`, `va_copy`, and `va_end`
-- [C Reference - Variadic functions](https://en.cppreference.com/w/c/variadic) - overview of variadic function handling
-- [GNU ar documentation](https://sourceware.org/binutils/docs/binutils/ar.html) - static library creation
-- [42 ft_printf subject](https://cdn.intra.42.fr/pdf/pdf/100/ft_printf.pdf) - project requirements
+- [Variadic Function](https://www.youtube.com/watch?v=oDC208zvsdg) - explanation of variadic function
+- [42 ft_printf subject] - project requirements
