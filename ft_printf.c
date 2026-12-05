@@ -6,7 +6,7 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 22:27:53 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/04 11:18:42 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:53:43 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,28 +36,22 @@ int	ft_printf(const char *str, ...)
 	va_list	args;
 	int		len;
 	int		check;
-	int		i;
 
 	va_start(args, str);
-	i = 0;
 	len = 0;
-	while (str[i])
+	while (*str)
 	{
-		if (str[i] == '%')
-		{
-			i++;
-			check = check_type(str[i], args);
-			if	(check == -1)
-				return (-1);
-			len += check;
-		}
+		if (*str == '%')
+			check = check_type(*(++str), args);
 		else
+			check = write(1, str, 1);
+		if (check == -1)
 		{
-			if(write(1, &str[i], 1) == -1)
-				return (-1);
-			len++;
+			va_end(args);
+			return (-1);
 		}
-		i++;
+		len += check;
+		str++;
 	}
 	va_end(args);
 	return (len);

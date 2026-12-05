@@ -6,7 +6,7 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 23:48:08 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/04 11:36:03 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:37:32 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,12 @@
 
 int	main(void)
 {
-	char *nome = "Mattia";
-	int	eta = 20;
-	ft_printf("ciao %s di eta %i", nome, eta);
-	printf("ciao %s di eta %i", nome, eta);
+	char	*nome;
+	int		eta;
+
+	nome = "Margarit";
+	eta = 25;
+	ft_printf("Ciao %s di %i anni.\n", nome, eta);
+	printf("Ciao %s di %i anni.\n", nome, eta);
 	return (0);
 }

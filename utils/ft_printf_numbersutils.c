@@ -6,21 +6,19 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 00:05:05 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/04 11:23:51 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:45:41 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putnbr(int nb)
+int	ft_putnbr(long nb)
 {
 	int		len;
 	int		sub_len;
 	char	c;
 
 	len = 0;
-	if (nb == -2147483648)
-		return (write(1, "-2147483648", 11));
 	if (nb < 0)
 	{
 		if (write(1, "-", 1) == -1)
