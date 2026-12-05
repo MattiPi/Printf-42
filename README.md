@@ -79,4 +79,4 @@ Each helper returns the number of characters written. `ft_printf` adds these val
 - [man 3 printf](https://man7.org/linux/man-pages/man3/printf.3.html) - format string and conversion behavior
 - [man 3 stdarg](https://man7.org/linux/man-pages/man3/stdarg.3.html) - `va_start`, `va_arg`, `va_copy`, and `va_end`
 - [Variadic Function](https://www.youtube.com/watch?v=oDC208zvsdg) - explanation of variadic function
-- [42 ft_printf subject] - project requirements
+- [42 ft_printf subject](#) - project requirements
